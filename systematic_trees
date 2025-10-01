@@ -1,0 +1,23 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct node {
+    int data;
+    struct node *left, *right;
+};
+
+int main() {
+    struct node *root, *n1, *n2;
+
+    root = (struct node*)malloc(sizeof(struct node));
+    n1 = (struct node*)malloc(sizeof(struct node));
+    n2 = (struct node*)malloc(sizeof(struct node));
+
+    root->data = 1; root->left = n1; root->right = n2;
+    n1->data = 2; n1->left = n1->right = NULL;
+    n2->data = 3; n2->left = n2->right = NULL;
+
+    printf("Root: %d, Left: %d, Right: %d\n", root->data, n1->data, n2->data);
+
+    return 0;
+}
